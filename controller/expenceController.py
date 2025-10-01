@@ -16,7 +16,8 @@ class expenceController:
     
         newexpence = Expence(
         amount=float(data.get("amount")),              
-        expenceType=str(data.get("expenceType")),      
+        expenceType=str(data.get("expenceType")),
+        is_saving =bool(data.get("is_saving")),      
         userId=current_user_id
             )
 
