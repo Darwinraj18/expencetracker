@@ -44,6 +44,7 @@ class expenceController:
         "amount":d.amount,
         "expenceType":d.expenceType,
         "userId":d.userId,
+        "is_saving":d.is_saving,
         "created_at":d.created_at,
         "updated_at":d.updated_at
         })

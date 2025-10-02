@@ -58,13 +58,11 @@ class userController:
     if not user:
         return jsonify({"error": "Invalid credentials"}), 401
 
-    if user.password.startswith("scrypt:"):
-        pass
-    else:
-        if not check_password_hash(user.password, password):
-            return jsonify({"error": "Invalid password"}), 401
+    # Check password correctly
+    if not check_password_hash(user.password, password):
+        return jsonify({"error": "Invalid password"}), 401
 
-    # Convert user.id to string
+    # Convert user.id to string for JWT
     access_token = create_access_token(identity=str(user.id))
     refresh_token = create_refresh_token(identity=str(user.id))
 
