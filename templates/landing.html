@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to ExpensaTrack</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Inter font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- Color Variables (Consistent with App Theme) --- */
+        :root{
+            --cream: #F5E6CC;
+            --orchid: #A64AC9;      /* Dark Orchid */
+            --turquoise: #17E9E0;   /* Bright Turquoise */
+            --tangerine: #FCCD04;   /* Tangerine Yellow */
+            --card-radius: 1.5rem; /* Slightly larger radius for the hero section */
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+            background-color: var(--cream);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        /* --- Logo Styling (Consistent with App Header) --- */
+        .site-logo {
+            font-weight: 800; /* Extra bold for landing page */
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            letter-spacing: 0.5px;
+            margin-bottom: 0.5rem;
+            line-height: 1.1;
+        }
+        .site-logo .expensa { color: var(--orchid); }
+        .site-logo .track { color: var(--turquoise); }
+        .tagline {
+            color: #3a3a3a;
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            margin-bottom: 2rem;
+            font-weight: 500;
+        }
+        
+        /* --- Hero Card Style (Vibrant Pop) --- */
+        .vibrant-card-hero {
+            background: #ffffff;
+            border: 4px solid var(--orchid);
+            border-radius: var(--card-radius);
+            /* Tangerine shadow for a playful 3D effect */
+            box-shadow: 8px 8px 0 0 var(--tangerine); 
+            padding: clamp(2rem, 5vw, 4rem);
+            max-width: 650px;
+        }
+
+        /* --- Button Styles (Consistent with App Buttons) --- */
+        .btn-primary.custom {
+            background-color: var(--turquoise);
+            border: none; /* Let the shadow define the border look */
+            color: #111;
+            font-weight: 700;
+            padding: 0.75rem 1.75rem;
+            font-size: 1.1rem;
+            border-radius: 0.75rem;
+            transition: all 0.2s ease-in-out;
+            /* Small pop-up shadow to start */
+            box-shadow: 0 4px 0 0 var(--orchid); 
+        }
+        .btn-primary.custom:hover {
+            background-color: var(--turquoise);
+            filter: brightness(0.95);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 0 var(--orchid); 
+        }
+        .btn-primary.custom:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 0 var(--orchid); 
+        }
+
+        .btn-outline-orchid {
+            border: 3px solid var(--orchid);
+            color: var(--orchid);
+            background: transparent;
+            font-weight: 700;
+            padding: 0.75rem 1.75rem;
+            font-size: 1.1rem;
+            border-radius: 0.75rem;
+            transition: all 0.2s ease-in-out;
+        }
+        .btn-outline-orchid:hover {
+            background: var(--orchid);
+            color: #fff;
+            box-shadow: 0 4px 0 0 rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container text-center">
+    <!-- Hero Content Card -->
+    <div class="vibrant-card-hero mx-auto">
+        <div class="site-logo">
+            <span class="expensa">Expensa</span><span class="track">Track</span>
+        </div>
+        
+        <div class="tagline text-gray-600">
+            Your mindful spending starts here. Track, budget, and save with ease.
+        </div>
+
+        <h2 class="h4 mb-4" style="color:#555; font-weight:600;">
+            Ready to take control of your finances?
+        </h2>
+
+        <!-- Call to Action Button Group -->
+        <div class="d-flex flex-column flex-sm-row justify-content-center gap-4 mt-5">
+            
+            <!-- Register Button (Bright Turquoise) -->
+            <a href="/register" class="btn btn-primary custom" id="registerBtn">
+                <i class="bi bi-person-add me-2"></i> Get Started (Register)
+            </a>
+            
+            <!-- Login Button -->
+            <a href="/login" class="btn btn-outline-orchid" id="loginBtn">
+                <i class="bi bi-box-arrow-in-right me-2"></i> Log In
+            </a>
+        </div>
+        <p class="mt-4 text-sm text-gray-500">It only takes a minute to sign up!</p>
+    </div>
+</div>
+
+<script>
+    // --- Navigation Links ---
+    // Update the hrefs to your actual file names (e.g., registration.html and login.html)
+    // For this demonstration, we use placeholder links.
+
+</script>
+
+<!-- Bootstrap JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

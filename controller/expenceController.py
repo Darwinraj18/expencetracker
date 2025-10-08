@@ -2,8 +2,38 @@ from flask import jsonify,request
 from database import database
 from flask_jwt_extended import jwt_required, get_jwt_identity
 from model.expenceModel import Expence
-
+from model.budgetModel import Budget
 class expenceController:
+
+    @jwt_required()
+    def addBudget(self):
+       data = request.get_json()
+       if not  data:
+          return{"error":"Not found"},404
+       current_user_id = int(get_jwt_identity())  
+       budget=Budget(
+          userId = current_user_id,
+          budget = data.get("budget")
+       )
+       database.session.add(budget)
+       database.session.commit()
+       return{"message":"Budget added",
+              "id":budget.id,
+              "budget":budget.budget},200
+    
+    @jwt_required()
+    def getBudget(self,id):
+     budget = Budget.query.get(id)
+     if not budget:
+        return{"error":"Not found"},404
+     
+     return jsonify (
+     {
+        "id": budget.id,
+        "budget":budget.budget,
+        "userId":budget.userId
+     }),200
+    
 
 
     @jwt_required()
@@ -30,8 +60,8 @@ class expenceController:
             "amount": newexpence.amount,
             "expenceType": newexpence.expenceType
         }, 201
-
-  
+ 
+       
     
     def getExpence(self,userId):
         data = Expence.query.filter_by(userId=userId).all()

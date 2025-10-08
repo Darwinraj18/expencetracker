@@ -131,12 +131,23 @@
 
 <div class="container main-wrap mt-5">
     <!-- Header -->
-    <div class="text-center mb-4">
-        <div class="site-logo">
-            <span class="expensa">Expensa</span><span class="track">Track</span>
+     <!-- Header -->
+        <div class="text-center mb-4 position-relative">
+            <div class="site-logo">
+                <span class="expensa">Expensa</span><span class="track">Track</span>
+            </div>
+            <div class="tagline">Mindful spending starts here.</div>
+
+            <!-- Profile icon button (top-right corner) -->
+            <button class="btn btn-light position-absolute top-0 end-0 me-3 mt-2"
+                    id="btnProfile"
+                    data-bs-toggle="modal"
+                    data-bs-target="#editProfileModal" onclick="getuserdetails()">
+                <i class="bi bi-person-circle fs-4" style="color:var(--orchid);"></i>
+            </button>
         </div>
-        <div class="tagline">Mindful spending starts here.</div>
-    </div>
+
+    <!-- Header end -->
 
     <!-- Buttons row -->
     <div class="d-flex justify-content-center mb-4 gap-3 flex-wrap">
@@ -223,12 +234,15 @@
                 <input type="text" id="inputExpenceType" class="form-control" required>
             </div>
             <div class="mb-3">
-              <label class="form-label d-block mb-2">Expense Type</label>
+              <!-- <label class="form-label d-block mb-2">Expense Type</label> -->
               <div class="form-check form-switch">
                 <input class="form-check-input" type="checkbox" id="is_saving">
                 <label class="form-check-label" for="is_saving">
                   Toggle for Savings
                 </label>
+                <small class="form-text text-muted">
+                    Enable this option if the expense should be marked as savings.
+                  </small>
               </div>
           </div>
             <button type="submit" id="btnAddExpence" class="btn btn-primary custom w-100">
@@ -268,6 +282,38 @@
     </div>
 </div>
 
+<!-- Edit Profile Modal -->
+<div class="modal fade" id="editProfileModal" tabindex="-1" aria-labelledby="editProfileModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content vibrant-card">
+        <div class="modal-header">
+          <h5 class="modal-title" id="editProfileModalLabel" style="color:var(--orchid); font-weight:700;">Edit Profile</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="profileForm">
+            <div class="mb-3">
+              <label for="profileName" class="form-label">Name</label>
+              <input type="text" id="profileName" class="form-control" required>
+            </div>
+            <div class="mb-3">
+              <label for="profilePhone" class="form-label">Phone</label>
+              <input type="number" id="profilePhone" class="form-control" required>
+            </div>
+            <div class="mb-3">
+              <label for="profileEmail" class="form-label">Email</label>
+              <input type="email" id="profileEmail" class="form-control" required>
+            </div>
+            <button type="button" class="btn btn-primary custom w-100" onclick="updateProfile()">
+              <i class="bi bi-check2 me-2"></i> Save Changes
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+
 <!-- Toggle script (UI-only) -->
 <script>
   // Toggle table visibility on button click (UI script only)
@@ -304,31 +350,26 @@ $(document).ready(function(){
             headers: {
                 "Authorization": "Bearer " + accessToken
             },
-            success: function(response){
+            success: function(response) {
                 $("#expenceTableBody").empty();
-                if(response.length === 0){
-                    $("#expenceTableBody").append("<tr><td colspan='3' class='text-center'>No expenses found</td></tr>");
+            
+                if (response.length === 0) {
+                    $("#expenceTableBody").append("<tr><td colspan='6' class='text-center'>No expenses found</td></tr>");
+                    $("#total").html(`<h5>Total Spent: <strong>0</strong></h5>`);
+                    $("#saving").html(`<h5>Savings: <strong>0</strong></h5>`);
                     return;
                 }
-                console.log(response)
+            
                 let totalSpent = 0;
-                $.each(response,function(index,item){
-                    totalSpent += parseFloat(item.amount);
-                });
-
-                $("#total").html(`<h5>Total Spent: <strong>${totalSpent}</strong></h5>`);
-                let saving= 0;
-                $.each(response,function(index,item){
-                if(item.is_saving==true){
-                saving += parseFloat(item.amount) ;
-
-                }
-                $("#saving").html(`<h5> savings : <strong>${saving}</strong></h5>`);
-                });
-
-
-                $.each(response, function(index, item){
-                   
+                let saving = 0;
+            
+                $.each(response, function(index, item) {
+                    if (item.is_saving) {
+                        saving += parseFloat(item.amount);
+                    } else {
+                        totalSpent += parseFloat(item.amount);
+                    }
+            
                     $("#expenceTableBody").append(`
                         <tr>
                             <td>${item.id}</td>
@@ -343,7 +384,11 @@ $(document).ready(function(){
                         </tr>
                     `);
                 });
+            
+                $("#total").html(`<h5>Total Spent: <strong>${totalSpent}</strong></h5>`);
+                $("#saving").html(`<h5>Savings: <strong>${saving}</strong></h5>`);
             },
+            
             error: function(xhr){
                 $("#expenceTableBody").html("<tr><td colspan='3' class='text-center text-danger'>Error loading expenses</td></tr>");
             }
@@ -384,7 +429,11 @@ $(document).ready(function(){
                     text: response.message,
                     icon: 'success',
                     confirmButtonText: 'OK'
-                });
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        location.reload(); 
+                    }
+                });                
             },
             error: function(xhr){
                 const err = xhr.responseJSON ? xhr.responseJSON.error : "Something went wrong";
@@ -422,9 +471,17 @@ function editExpence(id,amount,expenceType){
         
         success: function(res){
             
+            Swal.fire({
+                title: 'Success!',
+                text: res.message,
+                icon: 'success',
+                confirmButtonText: 'OK'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    location.reload(); // reloads the current page
+                }
+            });
             
-        
-            alert(res.message);
         },
         error: function(xhr){
             alert(xhr.responseJSON.error || "Error updating expense");
@@ -451,13 +508,72 @@ function deleteExpence(id){
                 text: res.message,
                 icon: 'success',
                 confirmButtonText: 'OK'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    location.reload(); // reloads the current page
+                }
             });
+            
         },
         error: function(xhr){
             alert(xhr.responseJSON.error || "Error deleting expense");
         }
 
 });
+}
+
+function getuserdetails(){
+    const  user_id = localStorage.getItem("user_id");
+    const  accessToken = localStorage.getItem("access_token");
+    console.log('hello world')
+    $.ajax({
+        url:`/getUserDetails/${user_id}`,
+        type: "GET",
+        contentType:"application/json",
+        headers:{"Authorization":"Bearer " + accessToken},
+        success:function(res){
+            console.log('res',res)
+        var profileEmail = res.email
+        var profilePhone = res.phone
+        var profileName = res.name
+        $("#profileName").val(profileName)
+        $("#profilePhone").val(profilePhone)
+        $("#profileEmail").val(profileEmail)
+        
+        },
+        error: function(xhr){
+            alert(xhr.responseJSON.error || "Error deleting expense");
+        }
+    })
+}
+
+
+function updateProfile(){
+    const user_id = localStorage.getItem("user_id")
+
+    const  accessToken = localStorage.getItem("access_token");
+
+    $.ajax({
+        url:`/userDetails/${user_id}`,
+        type:"PUT",
+        headers:{"Authorization":"Bearer " + accessToken},
+        success:function(res){
+                      Swal.fire({
+                title: 'Success!',
+                text: res.message,
+                icon: 'success',
+                confirmButtonText: 'OK'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    location.reload(); // reloads the current page
+                }
+            });
+        },
+        error: function(xhr){
+            alert(xhr.responseJSON.error || "Error deleting expense");
+        }
+
+    })
 }
 
 </script>

@@ -72,3 +72,29 @@ class userController:
         "refresh_token": refresh_token,
         "user_id": user.id 
     }), 200
+
+# update Userdatails
+ def userDetails(self,id):
+    data =  request.json
+    userdetails = User.query.get(id)
+
+    if not data:
+     return{"error":"data not found"}
+    
+    userdetails.name = data.get("name",userdetails.name)
+    userdetails.phone = data.get("phone",userdetails.phone)
+    userdetails.email = data.get("email",userdetails.email)
+    
+    database.session.commit()
+    return{"message":"updated"},200
+
+ def getUserDetails(self,id):
+   userDetails = User.query.get(id)
+   if  not userDetails:
+      return{"error":"Not found"}
+   
+   return jsonify({
+      "name":userDetails.name,
+      "phone":userDetails.phone,
+      "email":userDetails.email
+   }),200

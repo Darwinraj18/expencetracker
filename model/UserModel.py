@@ -11,3 +11,4 @@ class User(database.Model):
     updated_at = database.Column(database.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
 
     expence = database.relationship("Expence", backref="author", lazy=True)
+    budget = database.relationship("Budget",backref="author",lazy= True)
